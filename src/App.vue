@@ -9,6 +9,7 @@ import { RouterView } from 'vue-router'
 
 <style scoped>
 .container {
+  display: flex;
   min-height: 100vh;
   min-width: 100vw;
   background-color: var(--vt-c-white-mute);

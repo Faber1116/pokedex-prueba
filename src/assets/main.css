@@ -10,7 +10,7 @@
 }
 
 .contenido {
-  padding: 1rem;
+  padding-top: 1rem;
   box-sizing: border-box;
 }
 
@@ -31,19 +31,24 @@ a,
 @media (min-width: 1024px) {
   body {
     display: flex;
-    place-items: center;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
   }
 
   #app {
     display: grid;
     grid-template-columns: 1fr 1fr;
     padding: 0 2rem;
-    place-content: center;
+    place-content: start center;
+    /* alineación arriba y centrado */
+    width: 100%;
   }
 
   .contenido {
-    width: 60% !important;
+    width: 80% !important;
     justify-self: center;
-    height: 100vh;
+    min-height: 100vh;
+    /* mejor usar min-height en lugar de height */
   }
 }

@@ -1,9 +1,12 @@
 <template>
     <div class="container-footer">
-        <BaseBtn :color="selected === 'all' ? 'var(--vt-c-red-soft)' : 'var(--vt-c-black-mute)'" text="All"
-            icon="fa-solid fa-list" @click="$emit('show-all')" />
-        <BaseBtn :color="selected === 'favorites' ? 'var(--vt-c-red-soft)' : 'var(--vt-c-black-mute)'" text="Favorites"
-            icon="fa-solid fa-star" @click="$emit('show-favorites')" />
+        <div class="contenido-footer">
+            <BaseBtn :color="selected === 'all' ? 'var(--vt-c-red-soft)' : 'var(--vt-c-black-mute)'" text="All"
+                icon="fa-solid fa-list" @click="$emit('show-all')" />
+            <BaseBtn :color="selected === 'favorites' ? 'var(--vt-c-red-soft)' : 'var(--vt-c-black-mute)'"
+                text="Favorites" icon="fa-solid fa-star" @click="$emit('show-favorites')" />
+        </div>
+
     </div>
 </template>
 
@@ -31,6 +34,11 @@ defineProps({
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+.contenido-footer {
+    width: 81%;
+    display: flex;
     gap: 20px;
 }
 </style>

@@ -10,7 +10,8 @@
             <BaseModal :show="showModal" @close="showModal = false">
                 <div class="pokemon-modal">
                     <div class="modal-header">
-                        <button class="close-btn" @click="showModal = false">×</button>
+                        <button class="close-btn" @click="showModal = false"><img src="../assets/img/close.png"
+                                alt=""></button>
                     </div>
                     <div class="pokemon-img-container">
                         <img class="sky-bg" src="../assets/img/sky.png" alt="background" v-if="selectedPokemon" />
@@ -24,7 +25,7 @@
                         <div class="info-row"><b>Weight:</b> {{ selectedPokemon?.weight }}</div>
                         <div class="info-row"><b>Height:</b> {{ selectedPokemon?.height }}</div>
                         <div class="info-row">
-                            <b>Types:</b>
+                            <b>Types: </b>
                             <span v-if="selectedPokemon?.types">
                                 {{selectedPokemon.types.map(t => t.type.name.charAt(0).toUpperCase() +
                                     t.type.name.slice(1)).join(', ')}}
@@ -32,13 +33,17 @@
                         </div>
                     </div>
                     <div class="modal-actions">
-                        <button class="share-btn">Share to my friends</button>
+                        <!-- <button class="share-btn" @click="sharePokemon">Share to my friends</button> -->
+                        <baseBtn class="share" color="var(--vt-c-red-soft)" @click="sharePokemon"
+                            text="Share to my friends" />
                         <button class="fav-btn">
-                            <img v-if="!favoritesStore.isFavorite(text)" title="Marcar como favorito" class="star"
-                                src="../assets/img/starGray.png" alt="star"
-                                @click="favoritesStore.toggleFavorite(text)" />
+                            <img v-if="!favoritesStore.isFavorite(selectedPokemon?.name)" title="Marcar como favorito"
+                                class="star" src="../assets/img/starGray.png" alt="star"
+                                @click.stop="favoritesStore.toggleFavorite(selectedPokemon?.name)" />
+
                             <img v-else title="Desmarcar como favorito" class="star" src="../assets/img/favorite.png"
-                                alt="star" @click="favoritesStore.toggleFavorite(text)" />
+                                alt="star" @click.stop="favoritesStore.toggleFavorite(selectedPokemon?.name)" />
+
                         </button>
                     </div>
                 </div>
@@ -56,6 +61,7 @@ import { onMounted, ref, watch } from 'vue';
 import router from '@/router'
 import { useFavoritesStore } from '@/stores/favorites'
 import BaseModal from '@/components/modal.vue';
+import baseBtn from '@/components/baseBtn.vue';
 
 
 const pokemons = ref([])
@@ -124,20 +130,40 @@ const fetchPokemonInfo = async (pokemon) => {
         console.error('Error fetching Pokémon info:', error);
     }
 };
+
+const sharePokemon = () => {
+    if (!selectedPokemon.value) return
+
+    const name = selectedPokemon.value.name.charAt(0).toUpperCase() + selectedPokemon.value.name.slice(1)
+    const weight = selectedPokemon.value.weight
+    const height = selectedPokemon.value.height
+    const types = selectedPokemon.value.types
+        .map(t => t.type.name.charAt(0).toUpperCase() + t.type.name.slice(1))
+        .join(', ')
+
+    const textToCopy = `${name}, Weight: ${weight}, Height: ${height}, Types: ${types}`
+
+    navigator.clipboard.writeText(textToCopy)
+        .then(() => {
+            alert('✅ Información copiada al portapapeles')
+        })
+        .catch(err => {
+            console.error('❌ Error al copiar', err)
+        })
+}
 </script>
 
 
 <style scoped>
 .contenido {
     padding-bottom: 80px;
+    width: 80%;
 }
 
 .pokemon-modal {
     background: --vt-c-white;
     border-radius: 12px;
     padding: 0 0 24px 0;
-    min-width: 320px;
-    max-width: 340px;
     margin: 0 auto;
     position: relative;
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
@@ -150,23 +176,29 @@ const fetchPokemonInfo = async (pokemon) => {
 }
 
 .close-btn {
-    background: --vt-c-white;
+    background: transparent;
+
     border: none;
-    border-radius: 50%;
-    font-size: 2rem;
     cursor: pointer;
-    color: #888;
     z-index: 2;
 }
 
+.close-btn img {
+    width: 26px;
+    height: 26px;
+}
+
 .pokemon-img {
-    width: 100%;
-    max-width: 220px;
     display: block;
     margin: 0 auto;
-    /* background: #eaf6ff; */
     border-radius: 8px;
     background: transparent;
+    position: relative;
+    z-index: 2;
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    top: -30px;
 }
 
 .modal-info {
@@ -214,8 +246,8 @@ const fetchPokemonInfo = async (pokemon) => {
 .pokemon-img-container {
     position: relative;
     width: 100%;
-    height: 180px;
-    margin-bottom: 12px;
+    /* height: 180px; */
+    /* margin-bottom: 12px; */
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -224,22 +256,16 @@ const fetchPokemonInfo = async (pokemon) => {
 .sky-bg {
     position: absolute;
     top: -51px;
-    left: 50%;
+    left: 0;
     width: 100%;
-    max-width: 340px;
-    transform: translateX(-50%);
+    height: 220px;
     z-index: 1;
-    height: 250px;
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
     object-fit: cover;
 }
 
-.pokemon-img {
-    position: relative;
-    z-index: 2;
-    width: 160px;
-    height: auto;
-    object-fit: contain;
+.share {
+    width: 195px;
 }
 </style>

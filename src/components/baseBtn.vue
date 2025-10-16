@@ -31,7 +31,7 @@ defineProps({
   border-radius: 60px;
   cursor: pointer;
   font-weight: 500;
-  width: 150px;
+  width: 50%;
   height: 44px;
   transition: 0.3s ease;
   font-size: 18px;

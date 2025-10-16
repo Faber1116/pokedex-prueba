@@ -3,9 +3,9 @@
         <div class="card-body">
             <span class="pokemon-name">{{ toTitleCase(text) || text }}</span>
             <img v-if="!favoritesStore.isFavorite(text)" title="Marcar como favorito" class="star"
-                src="../assets/img/starGray.png" alt="star" @click="favoritesStore.toggleFavorite(text)" />
+                src="../assets/img/starGray.png" alt="star" @click.stop="favoritesStore.toggleFavorite(text)" />
             <img v-else title="Desmarcar como favorito" class="star" src="../assets/img/favorite.png" alt="star"
-                @click="favoritesStore.toggleFavorite(text)" />
+                @click.stop="favoritesStore.toggleFavorite(text)" />
         </div>
     </div>
 </template>
