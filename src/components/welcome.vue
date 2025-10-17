@@ -50,4 +50,8 @@ p {
   justify-self: center;
   margin-top: 60px;
 }
+
+.startBtn {
+  width: 131px;
+}
 </style>
