@@ -4,9 +4,17 @@
             <search v-model="searchText" title="Click para buscar"></search>
             <cardItem title="Click para ver detalle del pokémon" class="card" v-for="pokemon in filteredPokemons"
                 :key="pokemon.name" :text="pokemon.name" @click="openModal(pokemon)" />
+
+
             <emptySearch v-if="filteredPokemons.length === 0" @click="goToHome"></emptySearch>
+
+
+
             <listaFooter v-if="filteredPokemons.length > 0" :selected="selectedFooter" @show-all="showAll"
                 @show-favorites="showFavorites" />
+
+
+
             <BaseModal :show="showModal" @close="showModal = false">
                 <div class="pokemon-modal">
                     <div class="modal-header">
@@ -61,6 +69,7 @@ import router from '@/router'
 import { useFavoritesStore } from '@/stores/favorites'
 import BaseModal from '@/components/modal.vue';
 import baseBtn from '@/components/baseBtn.vue';
+import { getPokemons, getPokemonByName } from '@/services/api'   // <-- agregado
 
 
 const pokemons = ref([])
@@ -80,9 +89,8 @@ watch(searchText, () => {
 });
 const fetchPokemons = async () => {
     try {
-        const response = await fetch('https://pokeapi.co/api/v2/pokemon?limit=151');
-        const data = await response.json();
-        pokemons.value = data.results;
+        const results = await getPokemons(150);
+        pokemons.value = results;
         filteredPokemons.value = pokemons.value;
     } catch (error) {
         console.error('Error fetching Pokémons:', error);
@@ -119,12 +127,10 @@ const openModal = (pokemon) => {
 };
 const fetchPokemonInfo = async (pokemon) => {
     try {
-        const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokemon.name}`);
-        const data = await response.json();
+        const data = await getPokemonByName(pokemon.name);
         selectedPokemon.value = data;
         console.log(data)
         showModal.value = true;
-
     } catch (error) {
         console.error('Error fetching Pokémon info:', error);
     }

@@ -9,9 +9,7 @@
 <style scoped>
 .logo {
     position: sticky;
-    /* Necesario para que los hijos se posicionen dentro */
     display: inline-block;
-    /* Para que se ajuste al contenido */
 }
 
 .logo img {
@@ -38,6 +36,5 @@
     height: 288px;
     top: 68px;
     left: 25px;
-    /* Encima */
 }
 </style>

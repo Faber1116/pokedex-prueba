@@ -21,7 +21,6 @@ onMounted(() => {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    /* background: radial-gradient(circle, #ff0000 0%, #b30000 80%); */
     overflow: hidden;
 }
 

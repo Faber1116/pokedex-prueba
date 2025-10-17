@@ -2,7 +2,6 @@
     <div v-if="show" class="modal-overlay" @click.self="$emit('close')">
         <div class="modal-content">
             <slot />
-            <!-- <button class="close-btn" @click="$emit('close')">×</button> -->
         </div>
     </div>
 </template>
@@ -27,14 +26,10 @@ defineEmits(['close']);
 
 .modal-content {
     background: white;
-    /* padding: 2rem; */
     border-radius: 8px;
     width: 80vw;
-    /* 80% del ancho de la ventana */
     max-width: none;
-    /* elimina cualquier límite máximo */
     margin: 0 auto;
-    /* centra horizontalmente */
     border-radius: 12px;
     overflow: hidden;
 }

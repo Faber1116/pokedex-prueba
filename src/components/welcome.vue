@@ -21,16 +21,6 @@ const goToLoader = () => {
 </script>
 
 <style scoped>
-/* .bienvenida {
-  width: 375px;
-  height: 812px;
-  background-color: var(--vt-c-white);
-  flex-direction: column;
-  align-items: center;
-  box-sizing: border-box;
-  margin: 0 auto;
-  border: 1px solid #ccc;
-} */
 .title {
   margin-top: 130px;
 }

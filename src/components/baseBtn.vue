@@ -13,7 +13,7 @@ defineProps({
     required: true
   },
   color: {
-    type: String,
+    icon: String,
     default: 'var(--vt-c-red-soft)'
   },
   icon: {

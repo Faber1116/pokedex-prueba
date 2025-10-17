@@ -3,11 +3,16 @@
         <div class="contenido">
             <h1>Uh-oh!</h1>
             <p>You look lost on your journey!</p>
-            <baseBtn text="Go Back Home" to="/"></baseBtn>
+            <baseBtn class="goBack" text="Go Back Home" to="/"></baseBtn>
         </div>
     </div>
 </template>
 <script setup>
 import baseBtn from './baseBtn.vue';
 </script>
-<style scoped></style>
+<style scoped>
+.goBack {
+    margin-top: 20px;
+    width: 155px;
+}
+</style>

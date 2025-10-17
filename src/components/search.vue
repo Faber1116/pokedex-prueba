@@ -2,7 +2,7 @@
     <div class="search-box">
         <input :value="modelValue" @input="$emit('update:modelValue', $event.target.value)" placeholder="Search" />
         <span class="search-icon">
-            <i class="fa fa-search"></i>
+            <i class="fa-solid fa-search"></i>
         </span>
     </div>
 </template>
@@ -24,7 +24,7 @@ defineProps(['modelValue']);
     height: 48px;
     padding-left: 40px;
     border: none;
-    border-radius: 4px;
+    border-radius: 5px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
     font-size: 16px;
     outline: none;

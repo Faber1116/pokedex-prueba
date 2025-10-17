@@ -43,7 +43,6 @@ function toTitleCase(str) {
     padding: 0 12px;
     display: flex;
     align-items: center;
-    /* Centra verticalmente */
     margin-bottom: 12px;
     cursor: pointer;
     transition: all 0.2s ease;

@@ -6,7 +6,6 @@
             <BaseBtn :color="selected === 'favorites' ? 'var(--vt-c-red-soft)' : 'var(--vt-c-black-mute)'"
                 text="Favorites" icon="fa-solid fa-star" @click="$emit('show-favorites')" title="Pokémones favoritos" />
         </div>
-
     </div>
 </template>
 
