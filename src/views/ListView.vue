@@ -1,17 +1,17 @@
 <template>
     <div class="container">
         <div class="contenido">
-            <search v-model="searchText"></search>
-            <cardItem class="card" v-for="pokemon in filteredPokemons" :key="pokemon.name" :text="pokemon.name"
-                @click="openModal(pokemon)" />
+            <search v-model="searchText" title="Click para buscar"></search>
+            <cardItem title="Click para ver detalle del pokémon" class="card" v-for="pokemon in filteredPokemons"
+                :key="pokemon.name" :text="pokemon.name" @click="openModal(pokemon)" />
             <emptySearch v-if="filteredPokemons.length === 0" @click="goToHome"></emptySearch>
             <listaFooter v-if="filteredPokemons.length > 0" :selected="selectedFooter" @show-all="showAll"
                 @show-favorites="showFavorites" />
             <BaseModal :show="showModal" @close="showModal = false">
                 <div class="pokemon-modal">
                     <div class="modal-header">
-                        <button class="close-btn" @click="showModal = false"><img src="../assets/img/close.png"
-                                alt=""></button>
+                        <button title="Click aquí para cerrar" class="close-btn" @click="showModal = false"><img
+                                src="../assets/img/close.png" alt=""></button>
                     </div>
                     <div class="pokemon-img-container">
                         <img class="sky-bg" src="../assets/img/sky.png" alt="background" v-if="selectedPokemon" />
@@ -33,9 +33,8 @@
                         </div>
                     </div>
                     <div class="modal-actions">
-                        <!-- <button class="share-btn" @click="sharePokemon">Share to my friends</button> -->
-                        <baseBtn class="share" color="var(--vt-c-red-soft)" @click="sharePokemon"
-                            text="Share to my friends" />
+                        <baseBtn title="Click para copiar la información" class="share" color="var(--vt-c-red-soft)"
+                            @click="sharePokemon" text="Share to my friends" />
                         <button class="fav-btn">
                             <img v-if="!favoritesStore.isFavorite(selectedPokemon?.name)" title="Marcar como favorito"
                                 class="star" src="../assets/img/starGray.png" alt="star"

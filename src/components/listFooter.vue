@@ -2,9 +2,9 @@
     <div class="container-footer">
         <div class="contenido-footer">
             <BaseBtn :color="selected === 'all' ? 'var(--vt-c-red-soft)' : 'var(--vt-c-black-mute)'" text="All"
-                icon="fa-solid fa-list" @click="$emit('show-all')" />
+                icon="fa-solid fa-list" @click="$emit('show-all')" title="Lista de pokémones" />
             <BaseBtn :color="selected === 'favorites' ? 'var(--vt-c-red-soft)' : 'var(--vt-c-black-mute)'"
-                text="Favorites" icon="fa-solid fa-star" @click="$emit('show-favorites')" />
+                text="Favorites" icon="fa-solid fa-star" @click="$emit('show-favorites')" title="Pokémones favoritos" />
         </div>
 
     </div>
